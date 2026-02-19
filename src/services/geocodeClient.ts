@@ -83,7 +83,7 @@ let lastRequestTime = 0
 /**
  * 座標からキャッシュキーを生成 (小数点4桁で丸め)
  */
-function getCacheKey(lat: number, lng: number): string {
+export function getCacheKey(lat: number, lng: number): string {
 	return `${lat.toFixed(4)},${lng.toFixed(4)}`
 }
 

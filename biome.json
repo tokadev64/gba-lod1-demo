@@ -7,7 +7,7 @@
 	},
 	"files": {
 		"ignoreUnknown": true,
-		"includes": ["src/**/*.ts", "src/**/*.vue", "*.ts", "*.json"]
+		"includes": ["src/**/*.ts", "src/**/*.vue", "server/**/*.ts", "tests/**/*.ts", "*.ts", "*.json"]
 	},
 	"formatter": {
 		"enabled": true,

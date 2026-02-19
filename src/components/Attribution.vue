@@ -2,7 +2,7 @@
 /**
  * 帰属表示コンポーネント
  *
- * GlobalBuildingAtlas: MIT with Commons Clause (商用利用禁止)
+ * GlobalBuildingAtlas LoD1 データ: CC BY-NC 4.0（商用利用禁止）
  * https://github.com/zhu-xlab/GlobalBuildingAtlas
  *
  * 引用論文:
@@ -26,7 +26,7 @@
         >
           GlobalBuildingAtlas
         </a>
-        <span class="license-badge">(MIT with Commons Clause)</span>
+        <span class="license-badge">(CC BY-NC 4.0)</span>
       </span>
       <span class="separator">|</span>
       <span class="map-source">

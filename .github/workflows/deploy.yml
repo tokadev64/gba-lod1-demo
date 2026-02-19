@@ -31,6 +31,8 @@ jobs:
 
       - name: Build
         run: deno task build
+        env:
+          VITE_WFS_PROXY_URL: ${{ vars.VITE_WFS_PROXY_URL }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

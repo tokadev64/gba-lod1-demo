@@ -1,31 +1,7 @@
 import type { LngLatBounds, Map } from 'maplibre-gl'
 import maplibregl from 'maplibre-gl'
 import { onMounted, onUnmounted, type Ref, ref, type ShallowRef, shallowRef } from 'vue'
-
-/**
- * MapLibre GL JS の地図スタイル設定
- */
-const MAP_STYLE: maplibregl.StyleSpecification = {
-	version: 8,
-	sources: {
-		osm: {
-			type: 'raster',
-			tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
-			tileSize: 256,
-			attribution:
-				'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-		},
-	},
-	layers: [
-		{
-			id: 'osm-tiles',
-			type: 'raster',
-			source: 'osm',
-			minzoom: 0,
-			maxzoom: 19,
-		},
-	],
-}
+import { MAP_STYLE } from '../constants/mapStyle'
 
 /**
  * 地図初期設定

@@ -1,9 +1,15 @@
 import type { BuildingFeatureCollection } from '../types/building'
 
 /**
- * GlobalBuildingAtlas WFS API ベースURL
+ * WFS プロキシ URL
+ *
+ * 本番: VITE_WFS_PROXY_URL で Deno Deploy のプロキシ URL を指定。
+ * 開発: 未設定時は '/api/wfs' にフォールバック（Vite の server.proxy が GeoServer へ転送）。
  */
-const WFS_BASE_URL = 'https://tubvsig-so2sat-vm1.srv.mwn.de/geoserver/ows'
+// Vite はビルド時に import.meta.env を注入するが、Deno には存在しない
+const WFS_BASE_URL: string =
+	(import.meta as unknown as { env?: { VITE_WFS_PROXY_URL?: string } }).env?.VITE_WFS_PROXY_URL ??
+	'/api/wfs'
 
 /**
  * デフォルトのフィーチャータイプ名
@@ -20,14 +26,40 @@ const REQUEST_TIMEOUT = 30000
  * WFSクライアントエラー
  */
 export class WFSClientError extends Error {
-	constructor(
-		message: string,
-		public readonly code: string,
-		public readonly cause?: unknown
-	) {
-		super(message)
+	readonly code: string
+
+	constructor(message: string, code: string, cause?: unknown) {
+		super(message, { cause })
 		this.name = 'WFSClientError'
+		this.code = code
 	}
+}
+
+/**
+ * WFS GetFeature リクエスト用の URLSearchParams を構築
+ *
+ * 純粋関数として抽出。テスト容易性を確保。
+ */
+export function buildWfsParams(
+	bbox: string,
+	typeName: string = DEFAULT_TYPE_NAME,
+	count?: number
+): URLSearchParams {
+	const params = new URLSearchParams({
+		service: 'WFS',
+		version: '2.0.0',
+		request: 'GetFeature',
+		typeName,
+		outputFormat: 'application/json',
+		srsName: 'EPSG:4326',
+		bbox: `${bbox},EPSG:4326`,
+	})
+
+	if (count !== undefined) {
+		params.set('count', count.toString())
+	}
+
+	return params
 }
 
 /**
@@ -43,20 +75,7 @@ export async function getFeatures(
 	typeName: string = DEFAULT_TYPE_NAME,
 	count?: number
 ): Promise<BuildingFeatureCollection> {
-	const params = new URLSearchParams({
-		service: 'WFS',
-		version: '2.0.0',
-		request: 'GetFeature',
-		typeName,
-		outputFormat: 'application/json',
-		srsName: 'EPSG:4326',
-		bbox: `${bbox},EPSG:4326`,
-	})
-
-	if (count !== undefined) {
-		params.set('count', count.toString())
-	}
-
+	const params = buildWfsParams(bbox, typeName, count)
 	const url = `${WFS_BASE_URL}?${params.toString()}`
 
 	const controller = new AbortController()
