@@ -1,7 +1,7 @@
 {
 	"$schema": "https://deno.land/x/deno/cli/schemas/config-file.v1.json",
 	"compilerOptions": {
-		"lib": ["ES2022", "DOM", "DOM.Iterable"],
+		"lib": ["ES2022", "DOM", "DOM.Iterable", "deno.ns"],
 		"jsx": "preserve",
 		"jsxImportSource": "vue",
 		"strict": true,
@@ -19,14 +19,20 @@
 		"@vitejs/plugin-vue": "npm:@vitejs/plugin-vue@^5",
 		"vite": "npm:vite@^6",
 		"maplibre-gl": "npm:maplibre-gl@^5",
-		"geojson": "npm:@types/geojson@^7946"
+		"geojson": "npm:@types/geojson@^7946",
+		"hono": "npm:hono@^4",
+		"fast-check": "npm:fast-check@^3",
+		"@std/assert": "jsr:@std/assert@^1"
 	},
 	"tasks": {
 		"dev": "deno run -A npm:vite",
 		"build": "deno run -A npm:vite build",
 		"preview": "deno run -A npm:vite preview",
-		"lint": "deno run -A npm:@biomejs/biome check --write .",
-		"lint:check": "deno run -A npm:@biomejs/biome check ."
+		"serve": "deno run -A server/main.ts",
+		"test": "deno test --allow-net --allow-read",
+		"lint": "biome check .",
+		"lint:fix": "biome check --write .",
+		"fmt": "biome format --write ."
 	},
 	"fmt": {
 		"exclude": ["node_modules", "dist"]

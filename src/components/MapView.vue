@@ -93,6 +93,9 @@ onMoveEnd(handleMapUpdate)
 // ズーム変更時に建物を更新
 onZoomEnd(handleMapUpdate)
 
+// 親コンポーネントに公開
+defineExpose({ flyTo })
+
 // 建物クリック
 onClick((e: MapMouseEvent) => {
 	if (!map.value) return
